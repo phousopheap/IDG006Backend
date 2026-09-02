@@ -1,12 +1,12 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\API\AuthController;
 use Illuminate\Support\Facades\Route;
-Route::post('/signup', ['AuthController', 'signup']);
-Route::post('/signin', ['AuthController', 'signin']);
+
+Route::post('/signup', [AuthController::class, 'signup']);
+Route::post('/signin', [AuthController::class, 'signin']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/signout', ['AuthController', 'signout']);
-    Route::get('verify,', ['AuthController', 'verify']);
+    Route::post('/signout', [AuthController::class, 'signout']);
+    Route::get('/verify', [AuthController::class, 'verify']);
 });
-
