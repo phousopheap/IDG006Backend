@@ -3,7 +3,7 @@
         <div class="login-box">
             <div class="card card-outline card-primary">
                 <div class="card-header text-center">
-                    <RouterLink to="/" class="h1"><b>Admin</b>LTE</RouterLink>
+                    <router-link to="/" class="h1"><b>Admin</b>LTE</router-link>
                 </div>
                 <div class="card-body">
                     <p class="login-box-msg">Sign in to start your session</p>
@@ -55,11 +55,18 @@
                             </div>
                         </div>
                     </form>
-                    <p class="mb-0">
-                        <RouterLink
+                    <p class="mb-1">
+                        <router-link
                             :to="{ name: 'auth.signup' }"
                             class="text-center"
-                            >Register a new membership</RouterLink
+                            >Register a new membership</router-link
+                        >
+                    </p>
+                    <p class="mb-0">
+                        <router-link
+                            :to="{ name: 'auth.reset-password' }"
+                            class="text-center"
+                            >Forgot your password?</router-link
                         >
                     </p>
                 </div>
