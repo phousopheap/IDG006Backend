@@ -5,18 +5,19 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\EmailVerificationNotification;
 use App\Notifications\ResetPasswordNotification;
+use App\Services\ImageClassService;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'profile_image'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -56,14 +57,14 @@ class User extends Authenticatable
     protected function profileImage(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $value ? Storage::url($value) : null,
+            get: fn($value) => $value ? asset('storage/' . $value) : null,
         );
     }
 
     protected function profileThumbnail(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $value ? Storage::url($value) : null,
+            get: fn($value) => $value ? asset('storage/' . $value) : null,
         );
     }
 }
