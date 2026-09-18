@@ -37,6 +37,12 @@ class AuthController extends Controller
     {
         $user = User::where('email', $request->email)->first();
 
+        if (!$user) {
+            throw ValidationException::withMessages([
+                'email' => 'No account found with that email address.',
+            ]);
+        }
+
         if (!$user->hasVerifiedEmail()) {
             throw ValidationException::withMessages([
                 'email' => 'Email is not verified.',
