@@ -22,4 +22,8 @@ Route::prefix('google')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/signout', [AuthController::class, 'signout']);
     Route::get('/verify', [AuthController::class, 'verify']);
+    Route::post('/create/password', [AuthController::class,'createPassword']);
+    Route::post('/change/password', [AuthController::class,'changePassword']);
+    Route::post('/update/profile-image', [AuthController::class,'updateProfileImage']);
+    Route::post('/delete/profile-image', [AuthController::class,'deleteProfileImage']);
 });
