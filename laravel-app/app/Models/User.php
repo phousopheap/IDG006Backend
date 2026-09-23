@@ -5,19 +5,20 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\EmailVerificationNotification;
 use App\Notifications\ResetPasswordNotification;
-use App\Services\ImageClassService;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'profile_image'])]
+#[Fillable(['name', 'email', 'password', 'profile_image', 'level'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -57,14 +58,42 @@ class User extends Authenticatable
     protected function profileImage(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $value ? asset('storage/' . $value) : null,
+            get: function ($value) {
+                if (! $value) {
+                    return null;
+                }
+
+                /** @var FilesystemAdapter $disk */
+                $disk = Storage::disk('public');
+
+                return $disk->url($value);
+            },
         );
     }
 
     protected function profileThumbnail(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $value ? asset('storage/' . $value) : null,
+            get: function ($value) {
+                if (! $value) {
+                    return null;
+                }
+
+                /** @var FilesystemAdapter $disk */
+                $disk = Storage::disk('public');
+
+                return $disk->url($value);
+            },
         );
+    }
+
+    protected function scopeIsAdmin(Builder $query): void
+    {
+        $query->where('level', 'ADMIN');
+    }
+
+    protected function scopeIsUser(Builder $query): void
+    {
+        $query->where('level', 'USER');
     }
 }

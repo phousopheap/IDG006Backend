@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\GoogleOAuthController;
+use App\Http\Controllers\API\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/signup', [AuthController::class, 'signup']);
@@ -22,8 +23,18 @@ Route::prefix('google')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/signout', [AuthController::class, 'signout']);
     Route::get('/verify', [AuthController::class, 'verify']);
-    Route::post('/create/password', [AuthController::class,'createPassword']);
-    Route::post('/change/password', [AuthController::class,'changePassword']);
-    Route::post('/update/profile-image', [AuthController::class,'updateProfileImage']);
-    Route::post('/delete/profile-image', [AuthController::class,'deleteProfileImage']);
+    Route::post('/create/password', [AuthController::class, 'createPassword']);
+    Route::post('/change/password', [AuthController::class, 'changePassword']);
+    Route::post('/update/profile-image', [AuthController::class, 'updateProfileImage']);
+    Route::post('/delete/profile-image', [AuthController::class, 'deleteProfileImage']);
+
+    Route::middleware('admin')->prefix('manage')->group(function () {
+        Route::prefix('users')->group(function () {
+            Route::get('/', [UserController::class, 'getUsers']);
+            Route::get('/read/{id}', [UserController::class, 'readUser']);
+            Route::post('/create', [UserController::class, 'createUser']);
+            Route::post('/update/{id}', [UserController::class, 'updateUser']);
+            Route::post('/delete/{id}', [UserController::class, 'deleteUser']);
+        });
+    });
 });
